@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="referrer" content="no-referrer">
     <title>施工员助手</title>
     <style>
         body {
@@ -83,36 +82,48 @@
             font-size: 1.2em;
             text-align: center;
         }
-		/* 响应式图片 */
-		.responsive-img {
-		    width: 100%;
-		    height: auto;
-		    border: 2px solid #000; /* 黑色边框 */
-		    border-radius: 8px; /* 圆角 */
-		 }
-		 /* 居中图片 */
-		 .center-img {
-		    display: block;
-		    margin: 0 auto; /* 图片居中 */
-		}
     </style>
 </head>
-<body>
+<body>	
     <header>
-        <h1>施工员助手</h1>
+        <h1>关于</h1>
     </header>
 	<div class="navbar">
-		    <a href="index.html">首页</a>
-			<a href="zuhetable_page.html">组合计算小程序</a>
-		    <a href="about-page.html">关于作者</a>
-		    <!-- 可以添加更多导航项 -->
+	    <a href="index.html">首页</a>
+		<a href="zuhetable_page.html">模板支架施工荷载组合计算小程序</a>
+		<a href="jubushouya_page_new.html">支架立柱下混凝土构件局部受压承载力计算</a>
+		<a href="hntceyali_page.html">新浇筑混凝土侧压力计算</a>	    
+	    <!-- 可以添加更多导航项 -->
 	</div>
-    <img src="img/zhuanti-2021.gif" alt="跨铁路转体桥梁施工模拟" style="width: 100%; height: auto; border: 2px solid black;"/>
-    <!-- 响应式图片 -->
-    <img src="img/zhuanti-2021.jpg" alt="描述文本" class="responsive-img"/>
-    <script>
-		document.body.innerHTML = '<img src= "img/zhuanti-2021.jpg" height="300" width="300" />';
+    <nav>
+        <a href="#about">关于我</a>
+        <a href="#projects">工具</a>
+        <a href="#contact">联系我</a>
+    </nav>
+    <div class="container">
+        <section id="about">
+            <h2>关于我</h2>
+            <p>你好！我是公彦良，一名喜欢编程的土木工程施工技术人员。在这里分享我工作中编写的Web小程序，希望对施工现场工程技术人员有所帮助。</p>
+        </section>
+        <section id="projects">
+            <h2>工具名称</h2>
+            <ul>
+                <li><strong>工具一：</strong> 模板支架施工荷载组合计算小程序</li>
+				<li><strong>工具二：</strong> 模板支架立柱底部混凝土构件局部受压承载力计算小程序</li>                
+            </ul>
+        </section>
+        <section id="contact">
+            <h2>联系我</h2>
+            <p>可以通过以下方式联系我：</p>
+            <ul>
+                <li>Email: gyl_lx2x@sina.com</li>                
+				<a href="https://gyl3dwork.github.io/" title="我的网站">我的网站主页</a>
+            </ul>
+        </section>        
+    </div>
+    <footer>
+        <p>&copy; 2025 公彦良的所有权</p>
+    </footer>    
     </script>
-    
 </body>
 </html>
