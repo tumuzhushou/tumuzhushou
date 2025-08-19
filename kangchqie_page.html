@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>混凝土基础抗冲切计算</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        input[type="number"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        select {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e9f7ef;
+            border: 1px solid #d4edda;
+            border-radius: 4px;
+            color: #155724;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>混凝土基础抗冲切计算</h1>
+    <form id="calculator-form">
+        <label for="ft">混凝土轴心抗拉强度 (f<sub>t</sub>, MPa):</label>
+        <input type="number" id="ft" required step="any">
+
+        <label for="b">截面宽度 (b, mm):</label>
+        <input type="number" id="b" required step="any">
+
+        <label for="h">截面高度 (h, mm):</label>
+        <input type="number" id="h" required step="any">
+
+        <label for="option">选择计算方式:</label>
+        <select id="option">
+            <option value="standard">标准计算</option>
+            <option value="method1">方法1</option>
+            <option value="method2">方法2</option>
+        </select>
+
+        <button type="submit">计算</button>
+    </form>
+
+    <div id="result" class="result" style="display: none;">
+        抗冲切承载力 (V<sub>cu</sub>): <span id="vcu-result"></span> kN
+    </div>
+</div>
+
+<script>
+document.getElementById('calculator-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    // 获取输入值
+    const ft = parseFloat(document.getElementById('ft').value);
+    const b = parseFloat(document.getElementById('b').value);
+    const h = parseFloat(document.getElementById('h').value);
+    const option = document.getElementById('option').value;
+
+    // 检查输入是否有效
+    if (isNaN(ft) || isNaN(b) || isNaN(h)) {
+        alert('请输入有效的数值');
+        return;
+    }
+
+    let vcu;
+
+    // 根据选择的选项进行不同的计算
+    switch (option) {
+        case 'standard':
+            vcu = (0.7 * ft * b * h) / Math.sqrt(3);
+            break;
+        case 'method1':
+            // 假设 method1 的计算公式为 Vcu = 0.6 * ft * b * h / sqrt(3)
+            vcu = (0.6 * ft * b * h) / Math.sqrt(3);
+            break;
+        case 'method2':
+            // 假设 method2 的计算公式为 Vcu = 0.8 * ft * b * h / sqrt(3)
+            vcu = (0.8 * ft * b * h) / Math.sqrt(3);
+            break;
+        default:
+            alert('请选择有效的计算方式');
+            return;
+    }
+
+    // 显示结果
+    document.getElementById('vcu-result').textContent = vcu.toFixed(2);
+    document.getElementById('result').style.display = 'block';
+});
+</script>
+</body>
+</html>
+
+
