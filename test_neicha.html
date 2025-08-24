@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Interpolation Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input, button {
+            margin: 5px 0;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Linear Interpolation Calculator</h1>
+    <label for="x0">x0:</label>
+    <input type="number" id="x0" value="1"><br>
+
+    <label for="y0">y0:</label>
+    <input type="number" id="y0" value="2"><br>
+
+    <label for="x1">x1:</label>
+    <input type="number" id="x1" value="3"><br>
+
+    <label for="y1">y1:</label>
+    <input type="number" id="y1" value="4"><br>
+
+    <label for="x">x:</label>
+    <input type="number" id="x" value="2"><br>
+
+    <button onclick="calculateInterpolation()">Calculate Interpolation</button><br>
+
+    <p id="result"></p>
+
+    <script>
+        function linearInterpolation(x0, y0, x1, y1, x) {
+            if (x1 === x0) {
+                throw new Error("x0 and x1 cannot be the same");
+            }
+            return y0 + ((x - x0) * (y1 - y0)) / (x1 - x0);
+        }
+
+        function calculateInterpolation() {
+            const x0 = parseFloat(document.getElementById('x0').value);
+            const y0 = parseFloat(document.getElementById('y0').value);
+            const x1 = parseFloat(document.getElementById('x1').value);
+            const y1 = parseFloat(document.getElementById('y1').value);
+            const x = parseFloat(document.getElementById('x').value);
+
+            try {
+                const interpolatedValue = linearInterpolation(x0, y0, x1, y1, x);
+                document.getElementById('result').textContent = `The interpolated value at x = ${x} is ${interpolatedValue}`;
+            } catch (error) {
+                document.getElementById('result').textContent = error.message;
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+

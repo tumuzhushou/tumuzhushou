@@ -1,0 +1,117 @@
+<!-- 计算风振系数页面 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>风振系数计算窗口</title>
+  <link rel="stylesheet" href="./css/first_styles.css">
+  <!-- 引入 MathJax -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script> 
+</head>
+<body>
+	<div class="container">
+		<div class="left-section">
+		  <h3>一、计算顺风向风振系数</h3>
+		  <h4>1、规范标准规定</h4>
+		  <p>（1）、荷载规范规定：对于高度大于30m且高宽比大于1.5的房屋，以及基本自振周期T<sub>1</sub>大于0.25s的各种高耸结构，应考虑风压脉动对结构产生顺风向风振影响。</p>
+		  <p>（2）、荷载规范规定：对于风敏感的或者跨度大于36m的柔性屋盖结构，应考虑风压脉动对结构产生顺风向风振影响。</p>
+		  <p>（3）、荷载规范规定：对于一般竖向悬臂型结构，均可仅考虑结构第一振型影响。</p>
+		  <h4>2、相关参数</h4>
+		  <label for="fzyz_g">峰值因子(g)：</label><br />
+		  <input type="number" id="fzyz_g" value = "2.5" readonly/><br />
+			<label for="option_I10">10m高度名义湍流强度:</label>
+			<select id="option_I10">
+				<option value="0.12">A类场地</option>
+				<option value="0.14">B类场地</option>
+				<option value="0.23">C类场地</option>
+				<option value="0.39">D类场地</option>
+			</select><br />
+		  <h4>3、计算脉动风荷载的共振分量因子</h4>
+		  <p><strong>R计算公式：</strong> \(R=\sqrt{(\frac{π}{6ξ_{1}})*\frac{x_{1}^2}{(1+x_{1}^2)^\frac{4}{3}}}\)</p>
+		  <p><strong>x<sub>1</sub>计算公式：</strong> \(x_{1}=\frac{30f_{1}}{\sqrt{k_{w}w_{0}}}\)</p>
+		  
+		  <label for="jiegou_Hjg">结构高度 (H<sub>jg</sub>,m)：</label>
+		  <input type="number" id="jiegou_Hjg" value = "25.0" required/><br />
+		  
+		  <label for="result_zizhenzhouqi">结构第1阶自振周期 T<sub>1</sub>：</label>
+		  <input type="text" id="result_zizhenzhouqi" placeholder="结果" readonly/><br />
+		  <label for="result_zizhenpinlv">结构第1阶自振频率 f<sub>1</sub>：</label>  
+		  <input type="text" id="result_zizhenpinlv" placeholder="结果" readonly/><br />
+		  <label for="option_kw">地面粗糙度修正系数（k<sub>w</sub>）:</label>
+		  <select id="option_kw">
+			<option value="1.28">A类场地</option>
+			<option value="1.00">B类场地</option>
+			<option value="0.54">C类场地</option>
+			<option value="0.26">D类场地</option>
+		  </select><br />
+		  <label for="option_Xi">结构阻尼比（ξ<sub>1</sub>）:</label>
+		  <select id="option_Xi">
+		  			<option value="0.01">钢结构</option>
+		  			<option value="0.02">有填充墙的钢结构房屋</option>
+		  			<option value="0.05">钢筋混凝土及砌体结构</option>		  			
+		  </select><br />
+		  
+		  <input type="number" id="gzfl_R" value = "1.0" readonly/><br />
+		  
+		  
+
+		  
+		  <label for="gzfl_R">脉动风荷载的共振分量因子 R：</label>
+		  <input type="number" id="gzfl_R" value = "1.0" /><br />
+		  <button onclick="calculategzflyzR()">计算共振分量因子 R</button>
+		  
+		  <h4>4、计算脉动风荷载的背景分量因子</h4>
+		  <label for="bjfl_Bz">脉动风荷载的背景分量因子 B<sub>z</sub>：</label>
+		  <input type="number" id="bjfl_Bz" value = "1.0" /><br />
+
+
+
+		  <h4>5、计算顺风向风振系数</h4>
+		  <button onclick="calculateAndClose()">计算并返回</button>
+		</div>
+		<div class="middle-section">
+			<h4>6、计算横风向风振系数</h4>
+		
+		</div>
+		<div class="right-section">
+			<h4>7、计算风振系数</h4>
+		
+		</div>
+		
+	</div>
+  <script>
+	function calculategzflyzR(){
+		//结构第1阶自振周期
+		document.getElementById('result_zizhenzhouqi').value = sum;
+		//结构第1阶自振频率
+		document.getElementById('result_zizhenpinlv').value = sum;
+	}  
+    function calculateAndClose() {
+      const a = parseFloat(document.getElementById('num1').value);
+      const b = parseFloat(document.getElementById('num2').value);
+
+      if (isNaN(a) || isNaN(b)) {
+        alert('请输入有效的数字！');
+        return;
+      }
+
+      const result = a + b; // 示例：简单相加
+      alert('计算结果为：' + result);
+
+      // 【可选】将结果传回母窗口
+      if (window.opener && !window.opener.closed) {
+        // 假设母窗口有一个函数 receiveResult(result)
+        // window.opener.receiveResult(result);
+        
+        // 或者直接设置母窗口的某个元素值（需母窗口配合）
+        // 例如：window.opener.document.getElementById('result').innerText = result;
+      }
+
+      // 关闭当前子窗口，返回母窗口
+      window.close();
+    }
+  </script>
+
+</body>
+</html>
