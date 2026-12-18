@@ -25,8 +25,11 @@
 | [模板支架施工荷载组合计算](https://tumuzhushou.github.io/zuhetable_page.html) | 10 类施工荷载按分项系数／组合系数组合，同时给强度与刚度两套组合结果 | GB 50009-2012、TB 10110-2011 |
 | [支架立柱下混凝土构件局部受压承载力](https://tumuzhushou.github.io/jubushouya_page.html) | 立柱压在下部混凝土构件上，算局部受压是否够、底面积要多大 | GB 50010-2010 局部受压 |
 | [新浇筑混凝土侧压力](https://tumuzhushou.github.io/hntceyali_page.html) | 侧压力标准值、有效压头高度，给模板与对拉螺栓定荷载 | JGJ 162-2008 |
-| [模板支架风荷载](https://tumuzhushou.github.io/fenghezai_page.html) | 体型系数（单榀／n 榀桁架）、风压高度变化修正、山区修正 | GB 50009-2012 |
-| [风振系数计算](https://tumuzhushou.github.io/fengzhenxishu_sigalwin.html) | 按脉动增大系数与脉动影响系数算风振系数 βz | GB 50009-2012 8.4 |
+| [满堂式模板支架风荷载计算](https://tumuzhushou.github.io/mantang_wind.html) | 四步计算 wₖ：基本风压、μz、βz、μs；密目网与敞开桁架分工况 | GB 50009-2012、JGJ 130-2011 |
+| ~~[模板支架风荷载（旧实现、已弃用）](https://tumuzhushou.github.io/fenghezai_page.html)~~ | 已由上面的新页取代，仅作历史参考 | GB 50009-2012 |
+| ~~[风振系数计算（旧实现、已弃用）](https://tumuzhushou.github.io/fengzhenxishu_sigalwin.html)~~ | 旧版风荷载页弹窗组件，新页已内置 βz 计算 | GB 50009-2012 8.4 |
+
+> 旧的“模板支架风荷载”和“风振系数计算”页面已标记为**旧实现、已弃用**，不再出现在站点导航中。
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/tumuzhushou/tumuzhushou/main/shots/home.png" alt="施工员助手主页" width="88%">
